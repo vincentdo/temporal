@@ -17,15 +17,6 @@ var ErrTLSConfig = errors.New("unable to config TLS")
 
 // Helper methods for creating tls.Config structs to ensure MinVersion is 1.3
 
-func NewEmptyTLSConfig() *tls.Config {
-	return &tls.Config{
-		MinVersion: tls.VersionTLS12,
-		NextProtos: []string{
-			"h2",
-		},
-	}
-}
-
 func NewTLSConfigForServer(
 	serverName string,
 	enableHostVerification bool,

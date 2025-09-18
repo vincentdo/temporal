@@ -48,6 +48,9 @@ func generateSelfSignedX509CA(commonName string, extUsage []x509.ExtKeyUsage, ke
 		template.IPAddresses = []net.IP{net.IPv6loopback, net.IPv4(127, 0, 0, 1)}
 	}
 
+	if keyLengthBits < 2048 {
+		keyLengthBits = 2048
+	}
 	privateKey, err := rsa.GenerateKey(rand.Reader, keyLengthBits)
 	if err != nil {
 		return &tls.Certificate{}, err

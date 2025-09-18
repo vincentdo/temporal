@@ -339,6 +339,14 @@ temporal-server: $(ALL_SRC)
 	@printf $(COLOR) "Build temporal-server with CGO_ENABLED=$(CGO_ENABLED) for $(GOOS)/$(GOARCH)..."
 	CGO_ENABLED=$(CGO_ENABLED) go build $(BUILD_TAG_FLAG) -o temporal-server ./cmd/server
 
+temporal-server-fips: $(ALL_SRC)
+	@printf $(COLOR) "Build temporal-server (FIPS) with GOFIPS140=v1.0.0 for $(GOOS)/$(GOARCH)..."
+	GOFIPS140=v1.0.0 go build -tags disable_grpc_modules,fips -o temporal-server ./cmd/server
+
+start-fips: temporal-server-fips
+	@printf $(COLOR) "Start temporal-server with GOFIPS140 and GODEBUG fips140=only..."
+	GOFIPS140=v1.0.0 GODEBUG=fips140=only ./temporal-server --env development-sqlite --allow-no-auth start
+
 tdbg: $(ALL_SRC)
 	@printf $(COLOR) "Build tdbg with CGO_ENABLED=$(CGO_ENABLED) for $(GOOS)/$(GOARCH)..."
 	CGO_ENABLED=$(CGO_ENABLED) go build $(BUILD_TAG_FLAG) -o tdbg ./cmd/tools/tdbg
