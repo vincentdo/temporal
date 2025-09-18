@@ -40,3 +40,4 @@
 .spr.yml
 
 /proto.tmp
+.server-fips.log
